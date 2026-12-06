@@ -1,0 +1,560 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.88in,bottom=0.9in,left=1.12in,right=1.12in,footskip=0.4in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,array,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Coordinates and stable coordinates on Koras-Russell cylinders},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Affine algebraic geometry},
+ pdfkeywords={Zariski cancellation, Koras-Russell threefold, polynomial coordinate, locally nilpotent derivation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\ML}{\operatorname{ML}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\BM}{\mathrm{BM}}
+\newcommand{\rs}{\mathrm{I}}
+\newcommand{\rt}{\mathrm{II}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Coordinates and stable coordinates\\[3pt] on Koras--Russell cylinders\par}
+\vspace{0.65em}
+{\large Qian Peng\textsuperscript{*} \quad and \quad Peiwei Wu\par}
+\vspace{0.3em}
+{\small \textsuperscript{*}Corresponding author \quad
+\href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}\par}
+{\small ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}
+\quad and \quad \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}\par}
+\vspace{0.3em}
+{\small 7 December 2026}
+\end{center}
+
+\begin{abstract}
+Let \(R\) be the coordinate ring of a complex Koras--Russell threefold of the first or second kind. If \(R[w]\) has a polynomial coordinate, its support for the standard two-torus contains three non-collinear weights. Monic polynomials of \(w\)-degree at least two with coefficients in \(\C[x,y,z^a]\), where \(a\) is the exponent of \(z\), are excluded after every stabilization. For the first kind we also exclude every function of \(x\) and two members of a polynomial coordinate system in \(z,t,w\) over \(\C[x]\). On the Russell cubic, every fibre of \(yw+\varphi(z,t)\) is rigid when \(\varphi\) is a nonlinear plane coordinate. We prove a simultaneous lower bound on the \(w\)-degrees of four generators and identify an infinite family of Koras--Russell threefolds as sections of a single stably polynomial fourfold. The cancellation problem for complex affine three-space and the affine-space recognition problem for these cylinders remain open.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 14R10, 14R20. Secondary 13N15.}\\
+{\small\textit{Keywords.} Koras--Russell threefold, stable coordinate, additive group action, Zariski cancellation.}
+
+\section{Introduction}
+
+Suppose a complex affine threefold \(X\) satisfies \(X\times\A^1\simeq\A^4\). Must \(X\) be affine three-space? The Russell cubic \(x+x^2y+z^2+t^3=0\) illustrates the difficulty. It is smooth and contractible, and its Makar--Limanov invariant \(\C[x]\) distinguishes it from \(\A^3\) \cite{ml,kml}. On its cylinder this invariant is trivial by Dubouloz's theorem \cite{dub}. Poloni constructed four additive actions generating a group transitive on the cylinder and proved that it is flexible \cite[Thm.~1.4]{poloni}. A polynomial presentation would impose conditions on individual functions and on the interaction of four generators, even in the presence of so many actions.
+
+Complex cancellation fails in dimension four by the construction of OpenAI \cite[Thm.~1.1]{o47}. Chitayat obtains counterexamples in every dimension at least four over every field of characteristic zero \cite{chitayat}. A second construction of OpenAI exhibits a polynomial in four variables which becomes a coordinate after one stabilization and whose fibres are already affine three-spaces \cite[Thm.~1.1 and Cor.~1.2]{o49}. For a proposed coordinate, the geometry of one fibre can thus leave the embedding question open.
+
+All varieties below are over \(\C\). Write \(X=\Spec R\), \(W=X\times\A^1=\Spec R[w]\). The two families in \(\A^4_{x,y,z,t}\) are
+\begin{align}
+ X_{\rs}\!:\quad &x+x^m y+z^a+t^b=0,
+       && m,a,b\ge2,\quad (a,b)=1, \label{first}\\
+ X_{\rt}\!:\quad &x+(x^d+z^a)^\ell y+t^b=0,
+       && d,a,b\ge2,\quad \ell\ge1,\quad (a,db)=1. \label{second}
+\end{align}
+These equations carry the hyperbolic actions studied by Koras--Russell, Kaliman--Makar-Limanov and Petitjean \cite{kr,kml,petit}. A \emph{coordinate} of \(B=R[w]\) is a member of a free polynomial generating system over \(\C\). A \emph{stable coordinate} is a member of such a system in \(B[s_1,\ldots,s_j]\) for some \(j\ge0\). Its level schemes in \(W\) are smooth, and their complex points are contractible, since their products with \(\A^j\) are affine spaces.
+
+\begin{center}
+\small
+\textbf{Table 1.}\quad Coordinate obstructions for the families \eqref{first} and \eqref{second}.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.285\linewidth}@{}}
+\toprule
+Cylinder & Excluded class or presentation & Obstruction \\ \midrule
+I, II & Coordinate supported on an affine line in the weight lattice & Torus linearization on a three-dimensional fibre \\
+\addlinespace
+I, II & Stable coordinate fixed by \(\mu_{ab}\) of \(w\)-degree at least two on the fixed component \(H\) & Euler characteristics and ramification on \(H\) \\
+\addlinespace
+I & Coordinate in \(\C[x,u,v]\), with \((u,v,T)\) coordinates over \(\C[x]\) in \(z,t,w\) & Projection of the cuspidal divisor \(x=0\) \\
+\addlinespace
+Russell cubic & \(g+Lw\), \(g\in R\), \(L\) a nonzero homogeneous linear form in \(x,y,z,t\) & Rigidity for nonlinear plane coordinates and Cohen's reductions \\
+\addlinespace
+I and II (in II, \(\ell\ge2\)) & Four simultaneous coordinates of \(w\)-degree at most one, with arbitrary coefficients in \(R\) & Additive quotients and homology in I, degree descent in II \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Cohen \cite[Thms.~4.3--4.4]{cohen} excludes all homogeneous linear slopes except the direction \(y\) on the Russell cubic and reduces that direction to \(yw+\varphi(z,t)\) with \(\varphi\) a plane coordinate. His affine-linear cases leave, for instance, \(yw+z+t^2\). We prove rigidity of every fibre in the remaining nonlinear case. The simultaneous assertion in the last row allows each slope itself to be a polynomial of arbitrary degree. Neither this assertion nor the support condition forces an arbitrary four-tuple to contain an excluded function.
+
+\section{Torus weights and fixed loci}\label{sec:weights}
+
+The first factor of \(T=\Gm^2\) acts on \((x,y,z,t)\) with weights
+\[
+ (ab,-(m-1)ab,b,a)\quad\text{in \eqref{first}},\qquad
+ (ab,-(d\ell-1)ab,db,a)\quad\text{in \eqref{second}}.
+\]
+The second factor scales \(w\). Put \(M=m\) in \eqref{first} and \(M=d\ell\) in \eqref{second}. Smoothness follows from the Jacobian criterion. In the second equation, a zero of \(x^d+z^a\) with \(t\ne0\) has nonzero \(t\)-derivative, and one with \(t=0\) has \(x=z=0\) and \(x\)-derivative one. The analogous check in the first equation uses \(x=0\).
+
+A generator of \(G=\mu_{ab}\) in the first factor acts on \(z,t\) by roots of unity of respective orders \(a,b\). Its fixed scheme in \(W\) has two disjoint components
+\begin{equation}
+ L=\{x=z=t=0\}\simeq\A^2_{y,w},\qquad
+ H=\{z=t=0,\ x^{M-1}y=-1\}\simeq\Gm\times\A^1_w .
+ \label{fixed}
+\end{equation}
+Indeed the remaining equation is \(x(1+x^{M-1}y)=0\), with comaximal factors. The same computation on \(X\) gives a disconnected fixed locus. In particular \(X\not\simeq\A^3\) throughout both parameter ranges, since every algebraic \(\Gm\)-action on \(\A^3\) is linearizable \cite{linear}.
+
+\begin{theorem}\label{weights}
+The weight support of every coordinate of \(B\) affinely spans \(\Q^2\).
+\end{theorem}
+
+\begin{proof}
+A finite collinear subset of \(\Z^2\) lies in a level of a nonzero primitive integral linear form. Thus it suffices to exclude a semi-invariant \(F\) of any one-dimensional subtorus \(T'\). If \(T'\) scales only \(w\), then \(F=h w^j\), \(h\in R\). For \(j=0\), Chitayat's Corollary~3.9 \cite{chitayat}, a consequence of relative cancellation over \(\C[F]\) \cite[Thm.~3.1]{eko}, would force \(R\) to be a polynomial ring. For \(j>0\), primality of a coordinate forces \(j=1\) and \(h\) to be a unit. The zero fibre is then \(X\).
+
+Otherwise choose a torsion element \(\sigma\in T'\) mapping to a generator of \(G\). Such a lift exists because the projection is an integral power map. The components of \(W^\sigma\) are \(E_0\simeq\A^1\times\A^e\) and \(E_1\simeq\Gm\times\A^e\), with \(e=1\) if \(\sigma\) fixes \(w\), and \(e=0\) otherwise. If \(\sigma\) scales \(F\) nontrivially, both components lie in \(F=0\). Linearization of \(T'\) on this \(\A^3\) gives a connected affine-linear fixed locus for \(\sigma\), a contradiction.
+
+Suppose \(\sigma\) fixes \(F\). Its restrictions to \(E_0,E_1\) are submersions. Indeed \(dF\) at a fixed point is a nonzero invariant covector. Averaging a vector pairing to one with \(dF\) gives such a vector in the fixed tangent space, which is the tangent space of the smooth fixed locus. If the \(T'\)-weight of \(F\) is zero, a general level meets both components and is \(T'\)-stable. Its fixed locus is again disconnected.
+
+For nonzero weight the origin belongs to \(F=0\). Connectedness on this fibre makes \(F|_{E_1}\) a unit, necessarily \(\alpha x^j\) with \(j\ne0\) since \(F\) has nonzero weight. The zero locus on \(E_0\) is the entire fixed locus of the zero fibre. It is an affine space by linearization, of dimension \(e\) by submersivity. When \(e=1\), the plane line-embedding theorem \cite{am,suzuki} straightens this reduced line. Its equation is then a scalar multiple of a coordinate. For \(e=0\) a submersive polynomial on the line is affine-linear. Over \(F=1\) the two pieces of the fixed locus therefore have Euler characteristics \(1\) and \(|j|\). Although \(T'\) can move this fibre, \(\sigma\) preserves it. For a finite-order automorphism of a smooth affine variety the Lefschetz number is the Euler characteristic of its fixed locus \cite[Thm.~3.1]{petrie}. On \(\A^3\) this number is one, giving the required contradiction.
+\end{proof}
+
+\begin{center}
+\begin{minipage}[c]{.40\linewidth}
+\centering
+\begin{tikzpicture}[x=.63cm,y=.75cm,>=stealth, font=\footnotesize]
+\fill[black!7] (0,1)--(0,2)--(6,0)--cycle;
+\draw[->] (-.35,0)--(6.85,0) node[right]{weight};
+\draw[->] (0,-.2)--(0,2.72) node[right]{\(w\)-degree};
+\draw[thick] (0,2)--(6,0);
+\draw[dashed] (0,1)--(6,0);
+\fill (0,2) circle (2pt) node[left]{2};
+\fill (3,1) circle (2pt);
+\fill (6,0) circle (2pt) node[below]{6};
+\draw[fill=white] (0,1) circle (2.2pt) node[left]{1};
+\node[below] at (0,0){0};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+\small On the cubic, \(x+zw+w^2\) has three weights on one line (solid dots). Adding \(w\) fills out a triangle. Theorem~\ref{weights} excludes the first polynomial. The cuspidal projection in Theorem~\ref{projection} also excludes the second, since both belong to \(\C[x,z,w]\).
+\end{minipage}
+\end{center}
+
+\subsection{Obstructions preserved by stabilization}
+
+We write \(\chi\) for the compactly supported Euler characteristic. For complex algebraic varieties it agrees with the ordinary Euler characteristic. In particular the fixed-point formula above applies to the smooth contractible fibres of a stable coordinate, in every dimension.
+
+\begin{theorem}\label{stable}
+Suppose \(F\in B^G\) is a stable coordinate. Write \(f=F|_L\) and \(h=F|_H\) in the coordinates of \eqref{fixed}. If \(h\) depends on \(w\), then
+\[
+ h=\alpha x^j w+b(x),\qquad
+ \alpha\in\C^*,\quad j\in\Z,\quad b\in\C[x,x^{-1}],
+\]
+and \(f\) is a plane coordinate. Otherwise \(h=\beta+\alpha x^j\) with \(j\ne0\), and the general fibre of \(f\) has Euler characteristic \(1-|j|\).
+\end{theorem}
+\begin{proof}
+Averaging as above shows that \(f,h\) are submersions. Applying the finite-order formula to a generator of \(G\) on each fibre gives
+\begin{equation}
+ \chi(f^{-1}(c))+\chi(h^{-1}(c))=1. \label{euler}
+\end{equation}
+The general fibre of \(f\) is connected. Indeed normalize \(\A^1_f\) in the relative algebraic closure of \(\C(f)\) in \(\C(y,w)\). The resulting finite curve \(D\) receives a morphism from \(\A^2\), by integral closedness. A line on which \(f\) is nonconstant gives a nonconstant map \(\A^1\to D\). On smooth completions Riemann--Hurwitz gives genus zero, and every missing target point must be covered by the one missing source point. Thus \(D\simeq\A^1\). If its finite map to \(\A^1_f\) had degree greater than one, its polynomial would have a critical point. The map \(\A^2\to D\) is surjective since its coordinate is a nonconstant polynomial. This would contradict submersivity. The generic fibre is therefore geometrically integral in characteristic zero, and the general smooth fibre has \(\chi\le1\).
+
+Suppose \(\deg_w h>0\). For general \(c\) no component of \(h=c\) is vertical for the projection to \(x\). A vertical component requires all the positive-degree coefficients to vanish at the same \(x\), which gives only finitely many possible values of \(c\). Every component of a general level has a nonconstant unit \(x\), hence has Euler characteristic at most zero. Equality forces it to be \(\Gm\), by the genus and puncture formula. Equation~\eqref{euler} gives equality on each component and makes the general \(f\)-fibre an affine line. Straightening one such reduced line makes \(f\) a coordinate.
+
+On each of these copies of \(\Gm\) the map \(x\) is a nonconstant Laurent monomial times a scalar, hence unramified. If \(\deg_w h\ge2\), the zero set of \(h_w\) has an irreducible curve dominating the \(x\)-line, as one sees over \(\C(x)\). Generically on its reduction, \(dx\ne0\) by separability and \(h_x\ne0\) by submersivity. Thus \(dh=h_x\,dx\) is nonzero there. This curve meets general levels of \(h\) at points where \(dx\) vanishes on the tangent to the level, a contradiction. Write \(h=A(x)w+b(x)\). For general \(c\) the level is the graph over \(\Gm\setminus V(A)\), so its Euler characteristic is \(-\#V(A)\). Thus \(A\) is a unit.
+
+Finally, if \(h\) depends only on \(x\), its derivative is a Laurent unit. A Laurent derivative has no term of exponent \(-1\), so integration gives the stated form. The general level on \(H\) is \(|j|\) affine lines, and \eqref{euler} gives the formula for \(f\).
+\end{proof}
+
+The two independent root actions on \(z,t\) give \(B^G=\C[x,y,z^a,w]\), since \(t^b\) is eliminated by the equation. In particular every monic polynomial of \(w\)-degree at least two with coefficients in \(\C[x,y,z^a]\) is excluded after every stabilization. There is a second finite-action obstruction. If a diagonal finite-order automorphism fixes \(x,y\) and scales each of \(z,t,w\) nontrivially, with respective orders on \(z,t\) dividing \(a,b\), its invariant ring contains no stable coordinate. The fixed curves are \(\A^1_y\) and \(\Gm\) at \(w=0\). Submersivity forces restrictions \(Ay+B\) and \(C+Dx^j\) with \(ADj\ne0\). The fixed locus on a general fibre would have \(1+|j|\) points.
+
+\begin{example}
+In the first kind \(y+w^r\), \(r\ge2\), has no critical points. A zero of \(dy\) on \(X\) would require \(z=t=0\) and \(1+mx^{m-1}y=0\), which the equation of \(X\) forbids. For \(c\ne0\) the fixed locus on \(L\) is a line. On \(H\) it is \(w^r=c+x^{1-m}\), an \(r\)-sheeted cover away from \(m-1\) distinct points, with one point over each branch value. The fixed-locus Euler characteristic is \(1-(r-1)(m-1)\). For \(y+w^2\) on the Russell cylinder this is zero on every nonzero fibre, which excludes even rational acyclicity of those fibres.
+\end{example}
+
+\section{Projections of the cuspidal divisor}\label{sec:projection}
+
+In this section \(X=X_{\rs}\). On inverting \(x\), the equation eliminates \(y\). At \(x=0\) one obtains the product of an affine \(y\)-line and the cusp \(z^a+t^b=0\). On its normalization write \(z=s^b,\ t=\epsilon s^a\) with \(\epsilon^b=-1\). The ring \(\C[s^a,s^b]\) has no element of degree one in \(s\). This elementary fact will count components in two different projections.
+
+\begin{theorem}\label{projection}
+Let \((u,v,T)\) be a polynomial coordinate system of \(\C[x][z,t,w]\) over \(\C[x]\). No element of \(\C[x,u,v]\) is a coordinate of \(B\).
+\end{theorem}
+
+We first treat a projection that has finite generic degree on the normalized cusp. No properness assumption on the projection is needed.
+
+\begin{lemma}\label{finite}
+Let \(q=(x,u,v)\colon W\to\A^3_{x,U,V}\) be dominant on each \(x\)-fibre, with \(u,v\) part of a coordinate system in \(\C(x)[z,t,w]\). At \(x=0\) suppose they are independent of \(y\) and give a map \(\Phi\colon\A^2_{s,w}\to\A^2_{U,V}\) of generic degree at least two. For \(P\in\C[x,U,V]\) write \(P_0=P(0,U,V)\). If \(P_0\) is nonconstant, the general fibre of \(P(x,u,v)\) is not \(\A^3\). If \(P_0=c\) is constant, its \(c\)-fibre is not \(\A^3\).
+\end{lemma}
+\begin{proof}
+For a general \(\lambda\) put \(S=\{P=\lambda\}\), \(Y=q^{-1}(S)\), and assume \(Y\simeq\A^3\). First let \(P_0\) be nonconstant. Shrinking the \(x\)-line by inverting a polynomial \(e(x)\) divisible by \(x\), we may spread out the generic coordinate system and its inverse. There \(q\) is a projection with free coordinate \(T\). The surface \(S\) is smooth by generic smoothness. For each zero \(c\) of \(e\), exclude the value of \(P(c,U,V)\) if this polynomial is constant. No component of \(S\) then lies over a zero of \(e\). The open product in \(Y\) shows that \(S\) is integral. Its function \(x\) is nonconstant, since an entire level plane \(x=c\) as the integral reduced hypersurface \(S\) would give constant \(P_0\).
+
+\para{The quotient surface}
+Clearing denominators on generators extends \(e^N\partial_T\) from the product to a locally nilpotent derivation of \(B\), for some \(N\). This derivation fixes \(x,u,v\) and is nonzero on the product in \(Y\). Its kernel on \(Y\) is exactly \(\C[S]\). Over \(e\ne0\) this follows from the product formula. For \(e(c)=0\) the image on \(x=c\) contains a dense open of the target plane. For general \(\lambda\), every component of \(P(c,U,V)=\lambda\) meets this open. Indeed a component confined to its complement would be one of the finitely many curves there on which \(P(c,U,V)\) is constant. Thus every codimension-one point of \(S\) has a preimage in \(Y\). A rational function on \(S\) regular on \(Y\) cannot have a pole along such a divisor. A local unit at its generic point stays a unit at a point above it, while a uniformizer lies in the maximal ideal there. Normality of \(S\) now proves the claim. By Miyanishi's theorem for a \emph{regular} invariant ring of a nontrivial additive action on \(\A^3\), \(S\simeq\A^2\) \cite[Thm.~2]{miyanishi}.
+
+\para{Lines on the quotient}
+Let \(D=S\cap\{x=0\}\), the curve \(P_0=\lambda\). For general \(\lambda\), this curve and \(\{P_0\circ\Phi=\lambda\}\) are smooth and reduced. Over a dense open in \(\A^2_{U,V}\), the map \(\Phi\) is finite \'etale of its generic degree and avoids the image of \(s=0\). This follows by clearing denominators in the finite separable extension and then removing the branch locus and the closure of the image of that line. Each component of \(D\) meets this open after excluding finitely many constant values as above. The fibre of \(Y\to S\) over a general point of each such component is thus a disjoint union of at least two \(y\)-lines.
+
+Kaliman's exceptional-curve theorem \cite[Lem.~2.2 and Thm.~5.2(i)]{kalactions} gives a curve \(\Gamma\) in the quotient of \(Y\), off which the morphism is a product with \(\A^1\). Its components can be chosen to be polynomial curves, that is, curves with normalization \(\A^1\). The source \(Y\simeq\A^3\) is smooth, factorial and has \(H_2=H_3=0\), as required there. The disconnected fibres force every component of \(D\) to be a component of \(\Gamma\). Smoothness of \(D\) makes them disjoint embedded affine lines.
+
+In a plane, disjoint closed affine lines can be straightened together. Straighten the first by the line-embedding theorem. Its defining coordinate is then a unit on each remaining line, hence a constant, and that line equals the corresponding parallel fibre. Apply this in \(S\). If \(D\) has \(k\) components, \(x=p(r)\) for a coordinate \(r\) of \(S\) and a polynomial \(p\) with \(k\) simple roots. The roots are simple since \(D\) is reduced scheme-theoretically. On \(Y\), the fibre over \(r=\alpha\) is \(\A^2\) whenever \(e(p(\alpha))\ne0\), by the product over \(e\ne0\). Kaliman's general-plane-fibre theorem \cite{kalfib} makes \(r\) a coordinate of \(Y\simeq\A^3\). In particular \(dx=p'(r)dr\) never vanishes on \(x=0\) in \(Y\).
+
+\para{Counting degrees on the cusp}
+At \(x=z=t=0\) the differential of the equation of \(W\) is \(dx\). Thus \(Y\) avoids the cusp tip on \(x=0\). On that divisor \(s\) is regular and invertible, since the punctured cusp is \(\Gm\). Each of the \(k\) special \(r\)-fibres is a plane and has only constant units. It lies in \(s=\beta_i\ne0\) and, being closed of dimension two there, equals the entire \((y,w)\)-plane. Distinct fibres give distinct \(\beta_i\). It follows that \(P_0\circ\Phi-\lambda\), which defines a reduced curve, is a scalar times \(\prod_{i=1}^k(s-\beta_i)\).
+
+The very same \(D\) is a union of \(k\) disjoint affine lines in the original \((U,V)\)-plane as well. Straightening in this plane writes \(P_0-\lambda\) as a polynomial of degree \(k\) in a plane coordinate \(J(U,V)\). Its pullback is independent of \(w\), so \(J\circ\Phi\) has \(w\)-degree zero. Dominance makes it nonconstant. It belongs to \(\C[s^a,s^b]\), so its \(s\)-degree is at least two. The two expressions for the pullback have degrees \(k\) and at least \(2k\), an impossibility.
+
+If \(P_0=c\), a nonconstant \(P\) gives \(P(x,u,v)-c=xQ\) in \(B\). If this generates a prime ideal then \(Q\) must be a unit, since \(x\) is a nonunit and the product is nonzero. Its quotient would be \(B/(x)=\C[y,s^a,s^b,w]\), which is nonnormal. A constant function has the whole fourfold as its indicated fibre.
+\end{proof}
+
+\begin{lemma}\label{vertical}
+Let \(F\in\C[x,z,t,w]\) restrict on the normalized divisor \(x=0\) to a nonconstant \(P(s)\). Its general fibre in \(W\) is not \(\A^3\). A nonconstant \(F\in B\) constant on \(x=0\) also fails to be a coordinate.
+\end{lemma}
+\begin{proof}
+Set \(k=\deg P\ge2\). For general \(\lambda\), the \(k\) roots \(\beta_i\) of \(P-\lambda\) are simple and nonzero. The hypersurface \(S=\{F=\lambda\}\) in \(\A^4_{x,z,t,w}\) is smooth with no component in \(x=0\). Its inverse image \(Y\) in \(W\) maps isomorphically to it over \(x\ne0\). If \(Y\simeq\A^3\), then \(S\) is integral and \(x=0\) in \(Y\) is reduced, consisting of \(k\) disjoint planes \(E_i\) with coordinates \(y,w\).
+
+Factor \(x\) in \(\C[Y]\) into the irreducible equations \(h_i\) of the \(E_i\), each of multiplicity one, up to a unit. On \(E_j\) for \(j\ne i\), \(h_i\) is a nonzero constant \(c_{ij}\). Therefore \(h_j\mid h_i-c_{ij}\). Total degrees in any free coordinates on \(Y\) give \(\deg h_j\le\deg h_i\). Interchanging the two indices shows that the quotient is constant. Hence \(x=p(r)\) with \(r=h_1\) and \(p\) a degree-\(k\) polynomial with simple roots. This argument uses the units of each embedded plane and does not require a rectification theorem for planes in three-space.
+
+The function \(r\) is integral over \(\C[x]\) and lies in the function field of the smooth \(S\). Thus \(r\in\C[S]\). Under \(Y\to S\), the \(E_i\) map onto distinct \(w\)-lines with cusp parameters \(\beta_i\). No irreducible component of \(S\cap\{x=0\}\) contains two such lines, since \(r\) is constant on that component and has distinct values on the lines. Select an irreducible factor of \(F(0,z,t,w)-\lambda\) vanishing on each line. These \(k\) factors are distinct. Their restrictions to the normalized cusp are nonzero and their product divides \(P(s)-\lambda\) in \(\C[s,w]\). Each restriction is independent of \(w\) by additivity of \(w\)-degree. It vanishes at its assigned \(\beta_i\), so it has degree at least two in \(\C[s^a,s^b]\). This gives \(k\ge2k\). In the constant case \(F-c\in xB\) since \(B/(x)\) is reduced. The last argument of Lemma~\ref{finite} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{projection}]
+Specialization at \(x=0\) gives polynomial coordinates \(u_0,v_0,T_0\). Express \(z^a+t^b\) as \(H(u_0,v_0,T_0)\) and let \(d_0=\deg_{T_0}H\). For \(d_0>0\), Gauss's lemma identifies \(d_0\) with the degree of the function field of the cusp cylinder over \(\C(u_0,v_0)\), since \(H\) is irreducible. Normalization preserves this degree. If \(d_0=1\), solving the equation \(H=\mu\) for \(T_0\) makes this surface rational for \(\mu\ne0\). In the original coordinates it dominates the curve \(z^a+t^b=\mu\), whose smooth completion has genus \((a-1)(b-1)/2>0\). Indeed its degree-\(b\) projection to the \(z\)-line is totally ramified over the \(a\) roots of \(\mu-z^a\) and at infinity, with no further branch points. A rational surface cannot dominate this curve, by restriction to a general line in a parametrizing plane and extension to \(\mathbb P^1\). Thus the positive degree is at least two. Over \(x\ne0\) the given change of coordinates makes \(q\) a projection, so Lemma~\ref{finite} applies.
+
+If \(d_0=0\), translation in \(T_0\) fixes \(H\). Every resulting map \(\A^1\to\{z^a+t^b=\mu\}\) with \(\mu\ne0\) is constant by the same genus calculation. Thus \(\partial_{T_0}\) kills \(z,t\) on a dense open, hence everywhere. It has the form \(A\partial_w\), and \(1=A\,\partial_w T_0\) makes \(A\) a scalar unit. Equality of kernels gives \(\C[u_0,v_0]=\C[z,t]\). Now \(P(x,u,v)\) restricts to a polynomial in \(s\) and Lemma~\ref{vertical} applies.
+\end{proof}
+
+\begin{example}
+On the cubic, take \(z=s^3,\ t=-s^2\). For \((u,v)=(z+w^2,t+w)\) the special projection has presentation
+\[
+ s^4+s^3+2vs^2+v^2-u=0,\qquad w=v+s^2 .
+\]
+It is finite of degree four. The pair \((u,v)=(w,z+wt^2)\) gives \((w,s^3+ws^4)\), again of generic degree four. Its fibres above \((1,1)\) and \((0,1)\) have lengths four and three. Finiteness between these smooth planes would imply flatness, so the latter projection is not finite.
+\end{example}
+
+\subsection{Kernels and leading coefficients}
+
+\begin{lemma}\label{plane}
+Let \(0\ne\delta\) be a locally nilpotent derivation of the first-kind ring \(R\), and put \(K=\C(x)\). There is a \(v\in\C[x,z,t]\) such that \(\ker\delta=\C[x,v]\), \(v\) is a plane coordinate over \(K\), and \(V(s)=v(0,s^b,\epsilon s^a)\) is nonconstant of degree at least two. The map \((x,v)\colon X\to\A^2\) is surjective and is a product with \(\A^1\) off finitely many \(x\)-values.
+\end{lemma}
+\begin{proof}
+The equality \(\ML(R)=\C[x]\) \cite{kml} lets us extend \(\delta\) over \(K\) to \(K[z,t]\). Rentschler's theorem over a field of characteristic zero \cite{rentschler} gives its kernel \(K[v]\) with \(v\) a plane coordinate. Subtract the constant coefficient of \(v\) in \(z,t\), clear denominators and divide out the common factor in \(\C[x]\) of its nonconstant coefficients. The resulting \(v(c,z,t)\) is nonconstant for every \(c\). Its plane Jacobian derivation \(J(v,\cdot)\) is locally nilpotent over \(K\) because \(v\) is a coordinate there. It preserves \(\C[x,z,t]\) and specializes at every \(c\) to a nonzero locally nilpotent derivation. Applying Rentschler again makes \(v(c,z,t)\) a nonconstant polynomial in a plane coordinate. If such a coordinate were constant on the cusp, this irreducible curve would equal a smooth affine line. This proves the claim about \(V\).
+
+The map \(\C[x,v]/(x-c)\to R/(x-c)\) is injective for all \(c\), by this calculation at zero and by nonconstancy on the other planes. If \(A(x,v)/b(x)\in R\) with \(b(c)=0\), reduction of \(A\) modulo \(x-c\) shows \(x-c\mid A\) in \(\C[x,v]\). Cancelling repeatedly gives \(K[v]\cap R=\C[x,v]\). Surjectivity follows from nonconstancy on each fibre, using \(V(s)\) at zero. Spreading out a complementary \(K\)-coordinate gives the stated product.
+\end{proof}
+
+\begin{corollary}\label{lndcor}
+Extend \(\delta\) by \(\delta w=0\). Its kernel in \(B\) contains no coordinate.
+\end{corollary}
+\begin{proof}
+The kernel is \(\C[x,v,w]\). For \(q=(x,v,w)\) the normalized special map is \((V(s),w)\). It is finite of degree \(\deg V\ge2\), and Lemmas~\ref{finite} and~\ref{plane} apply.
+\end{proof}
+
+We record the filtered-derivation argument used below. Suppose a degree filtration on a finitely generated domain has domain associated graded ring, and generators for which every element has a polynomial representative of its actual degree. For a nonzero derivation \(D\), the largest of \(\deg Dg-\deg g\) on the generators it moves bounds the shift on the entire algebra by the product rule. This bound is attained. The induced derivation on the associated graded ring is nonzero, kills the leading form of each element of \(\ker D\), and is locally nilpotent if \(D\) is, by iteration on representatives. Also, in a characteristic-zero domain, \(a\mid D(a)\) implies \(D(a)=0\) for a locally nilpotent \(D\). Indeed the last nonvanishing iterate defines an additive degree on products, and application of \(D\) lowers that degree by one whenever the result is nonzero.
+
+\begin{corollary}\label{coeff}
+If \(F=\sum_{i=0}^n h_iw^i\) is a coordinate in the first kind and \(h_n\notin\C(x)\), some lower coefficient is algebraically independent of \(h_n\) over \(\C(x)\).
+\end{corollary}
+\begin{proof}
+Chitayat's Corollary~3.9 gives \(n>0\). Differentiate in a complementary coordinate and take the leading derivation \(E\) for \(w\)-degree. A negative shift would make \(E\) a nonzero \(R\)-multiple of \(\partial_w\), unable to kill \(h_n w^n\). For shift \(e\ge0\), \(w\mid E(w)\), so \(E(w)=0\) and \(E|_R=w^e\delta\) for a nonzero locally nilpotent derivation \(\delta\) killing \(h_n\). It fixes \(x\). In characteristic zero it would also kill all coefficients algebraic over \(K(h_n)\), \(K=\C(x)\). If every lower coefficient were algebraic there, Corollary~\ref{lndcor} would exclude \(F\). Since \(K\) is algebraically closed in \(K(z,t)\), \(h_n\) is transcendental over \(K\), giving the assertion.
+\end{proof}
+
+\section{Rigid fibres on the Russell cubic}\label{sec:rigidity}
+
+A domain is rigid if it admits no nonzero locally nilpotent derivation. Here \(R=\C[x,y,z,t]/(x+x^2y+z^2+t^3)\). The divisor \(y=0\) is a plane with coordinates \(z,t\). For a polynomial \(\varphi\) on this plane the equation \(yw+\varphi=c\) determines \(w\) off the divisor and retains a free \(w\)-line over each point of \(\varphi=c\) on it. When \(\varphi\) is a plane coordinate, this description gives few topological restrictions. We keep a cyclic symmetry through two degenerations in order to control additive actions on the resulting threefold.
+
+\begin{theorem}\label{rigid}
+Give \(z,t\) weights \(3,2\). If the highest weighted part of \(\varphi\in\C[z,t]\) is a nonzero scalar multiple of \(z^n\) or \(t^n\), \(n\ge2\), then for every \(c\in\C\) the ring
+\[
+ S_c=R[w]/(yw+\varphi-c)
+\]
+is a rigid domain. This includes every nonlinear plane coordinate. Neither \(S_c\) nor \(S_c[u]\) is a polynomial ring.
+\end{theorem}
+
+\begin{proof}
+Write \(d_0\) for the weighted degree and \(M_0\) for the leading monomial with its coefficient. Grade \(R\) by \((6,-6,3,2)\) and give \(w\) weight \(d_0+6\). Evaluation at \(w=(c-\varphi)/y\) embeds \(S_c\) in the graded domain \(R[1/y]\). Indeed if \(yP=(yw+\varphi-c)Q\), reduction modulo \(y\) in the domain \(R/yR=\C[z,t]\) gives \(y\mid Q\). The same saturation argument works for \(yw+M_0\).
+
+Use the degree of the image in \(R[1/y]\). A representative in \(R[w]\) of higher degree than its nonzero image has top part vanishing at \(w=-M_0/y\), hence divisible by \(yw+M_0\) in \(R[w]\). Subtracting the corresponding multiple of \(yw+\varphi-c\) lowers the maximum weight. The integer degree of the image is a lower bound, so the procedure terminates even with negative weight on \(y\). We have obtained representatives of their actual degrees and
+\[
+ \gr S_c=R[w]/(yw+M_0).
+\]
+Scaling \(w\) permits \(M_0=z^n\) or \(t^n\). A nonzero locally nilpotent derivation on \(S_c\) would give a nonzero homogeneous one on this graded ring.
+
+\para{The first cover}
+Put \(y=v^n,\ w=-r^n\) and substitute \(vr\) for the variable in \(M_0\). The covers, in variable orders \((x,v,r,t)\) and \((x,v,r,z)\), have equations
+\begin{align*}
+ T_z&:\ x+x^2v^n+v^2r^2+t^3=0,\\
+ T_t&:\ x+x^2v^n+z^2+v^3r^3=0.
+\end{align*}
+Here and below we also denote their coordinate rings by \(T_z,T_t\). The action \((v,r)\mapsto(\zeta v,\zeta^{-1}r)\) of \(\mu_n\) fixes the other variables. Its invariant monomials are generated by \(v^n,vr,r^n\), with the single toric relation. Exactness of finite-group invariants and invariance of the defining equation identify the quotient ring with \(\gr S_c\). These covers are integral. Over \(\C(v,x)\), the radicand of the cubic in \(t\) has simple zeros as a polynomial in \(r\), and that of the quadratic in \(z\) has odd \(r\)-degree. Neither is the corresponding power in \(\C(v,x)(r)\), and the equations are monic. At \(v=0\) the \(x\)-derivative is one. Away from \(v=0\), a singular point would require \(r\) and the remaining variable \(t\) or \(z\) to vanish, leaving a simple root of \(x+x^2v^n\). Thus the covers are smooth. The fixed set of every nonidentity deck transformation is the curve \(v=r=0\). Its image has codimension two.
+
+A locally nilpotent derivation on the quotient therefore lifts uniquely to a locally nilpotent derivation on the cover \cite[Thm.~2.2(2)]{masuda}. Here the map is finite with normal source and is \'etale off the indicated codimension-two image. Uniqueness in the separable function field extension makes the lift commute with \(\mu_n\). The first grading lifts after multiplication by \(n\), with respective weights
+\[
+ (6n,-6,3n+6,2n),\qquad (6n,-6,2n+6,3n).
+\]
+Conjugating the lift by this torus and using uniqueness again shows that it is homogeneous.
+
+\para{The second degeneration}
+Give the same ordered variables positive weights \((6,6,3n,4+2n)\) and \((6,6,2n-2,6+3n)\), respectively. In each equation only \(x\) drops out. Denote the resulting top hypersurface by \(T_0\). Its equation is primitive over \(\C[v]\) and becomes, over \(K=\overline{\C(v)}\) after diagonal scalings,
+\begin{equation}
+ A^2+B^2+C^3=0 . \label{duval}
+\end{equation}
+This is integral, as is seen by factoring \(A^2+B^2\) into independent linear coordinates, and hence \(T_0\) is integral. The initial ideal of a principal ideal is generated by the top form of its generator. With positive weights every element admits a representative of least possible weight, so \(T_0\) is the associated graded ring for this filtration. The second leading derivation \(D\) is again nonzero and locally nilpotent. The first torus and the deck group preserve the filtration. Consequently the former normalizes the line of \(D\), and the latter commutes with \(D\).
+
+Off \(v=0\), the singular locus of \(T_0\) is given by the vanishing of the three variables other than \(v\), of codimension two. The hypersurface is thus normal there. On \(v=0\) its reduced locus is a plane. All partial derivatives vanish along the plane since \(n\ge2\). Its generic point has a singular one-dimensional local ring and is nonnormal by Serre's criterion. The nonnormal locus is closed, so it is exactly this reduced plane. An additive orbit in the complement cannot meet it. The function \(v\) on such an orbit is a polynomial on \(\A^1\) without zeros, hence constant. Density gives \(D(v)=0\). Localization and scalar extension now produce a nonzero \(K\)-linear locally nilpotent derivation of \eqref{duval}.
+
+\para{The exchange of the two factors}
+Let \(\lambda\) have order \(6n\) in the first lifted torus. Compose it with the deck transformation \(\zeta=\lambda^6\). The composite fixes \(v,x\), negates the other squared variable and multiplies the cubed variable by \(\omega=\lambda^{2n}\). It thus acts \(K\)-linearly after the preceding rescaling, with \(A\) proportional to \(x\), and normalizes the line of \(D\). In coordinates \(U=A+iB,\ V=A-iB,\ H=-C\), its action on \(UV=H^3\) is
+\[
+ (U,V,H)\longmapsto (V,U,\omega H).
+\]
+The map \(U=\alpha^3,\ V=\beta^3,\ H=\alpha\beta\) exhibits this surface as the quotient of \(\A^2_K\) by
+\((\alpha,\beta)\mapsto(\xi\alpha,\xi^{-1}\beta)\), \(\xi^3=1\). It is \'etale off the origin. By the same lifting theorem the derivation lifts to a nonzero locally nilpotent derivation on \(K[\alpha,\beta]\), commuting with \(\mu_3\). The linear map \((\alpha,\beta)\mapsto(\beta,\omega\alpha)\) lifts the displayed exchange, so normalizes the line of the lifted derivation.
+
+Its kernel is \(K[h]\) for a plane coordinate \(h\), by Rentschler. Subtract \(h(0)\). Both groups act by automorphisms of \(K[h]\) fixing the origin of the parameter, so scale \(h\). Since \(h\) is a coordinate it has a nonzero linear part. The resulting line in the cotangent plane must be invariant under both operations. The only \(\mu_3\)-eigenlines are \(K\,d\alpha\) and \(K\,d\beta\), and the exchange interchanges them. This contradiction proves rigidity.
+
+\para{Plane coordinates and a cylinder}
+For any plane coordinate \(\varphi\), \(J(\varphi,\cdot)\) is a nonzero locally nilpotent derivation. If \(M\) is the highest \((3,2)\)-weighted part of \(\varphi\), the leading derivation is \(J(M,\cdot)\), as one sees on \(z,t\). Write its kernel as \(\C[h]\) with \(h\) a coordinate vanishing at the origin. The grading torus preserves the kernel, hence scales \(h\). Its nonzero linear part forces its weight to be \(2\) or \(3\), and the only monomials of these weights are \(t,z\). Thus \(M\in\C[h]\) is a scalar power of one of them. A nonlinear \(\varphi\) has weighted degree at least four.
+
+Finally let \(S\) be a rigid affine domain. In the \(u\)-degree filtration of \(S[u]\), a leading locally nilpotent derivation of shift \(e\ge0\) would kill \(u\) and restrict on \(S\) to \(u^e\) times a nonzero locally nilpotent derivation. It follows that every nonzero locally nilpotent derivation on \(S[u]\) has shift \(-1\) and kills \(S\). Since \(\partial_u\) has kernel \(S\), \(\ML(S[u])=S\). For \(S=S_c\) this excludes \(\A^4\), and rigidity itself excludes \(\A^3\).
+\end{proof}
+
+\begin{corollary}\label{cohencor}
+On the Russell cubic cylinder no \(g+Lw\) is a coordinate when \(g\in R\) and \(L\) is a nonzero homogeneous linear form in \(x,y,z,t\).
+\end{corollary}
+\begin{proof}
+For \(L\) outside the direction \(y\) this is Cohen's Theorem~4.3 \cite{cohen}. After scaling \(w\), the other case is \(L=y\). By Cohen's Theorem~4.4(A), the residue \(\varphi\) of \(g\) modulo \(y\) must then be a plane coordinate. His Lemma~2.5 identifies the general level of \(\varphi\) as a single affine line by comparing complements. Since \(R/(y)=\C[z,t]\), translating \(w\) removes \((g-\varphi)/y\). The nonlinear case is Theorem~\ref{rigid}.
+
+In the affine-linear case remove the constant and write \(\varphi=az+bt\). If \(ab=0\), Theorem~\ref{weights} applies. For \(ab\ne0\) we recall Cohen's argument \cite[Prop.~2.7(a), Thm.~4.4(B)]{cohen}. Eliminate \(z\) in the zero fibre and give \(x,y,w,t\) weights \(2,2,1,2\). Up to a rescaling, the top equation is \(x^2y+y^2w^2+t^3=0\), irreducible by Eisenstein at \(y\). Its ring is the \(\mu_3\)-quotient of \(x^2+\tau^3+\eta^3w^2=0\), by \(y=\eta^3,\ t=\eta\tau\) and opposite weights on \(\eta,\tau\). Indeed invariant monomials give the presentation after eliminating \(\tau^3\). The covering hypersurface is integral (the radicand of the quadratic in \(x\) has odd \(\tau\)-degree) and normal by the Jacobian and hypersurface criteria. The fixed set is \(x=\eta=\tau=0\), of codimension two. A nonzero leading locally nilpotent derivation would lift by \cite[Thm.~2.2(2)]{masuda}. Gaifullin's trinomial criterion \cite[Thm.~2]{gaifullin} applies to the exponent lists \((2),(3),(3,2)\) of the cover. None contains \(1\) and only one list is entirely even, so the cover is rigid. Hence this zero fibre is not affine three-space.
+\end{proof}
+
+\section{Four coordinates linear in the cylinder variable}\label{sec:linear}
+
+On \(X\setminus V(h)\), each level of \(g+hw\) is a graph. If four such polynomials formed a coordinate system, the \(w\)-line through each point of \(X\) would map to a line in \(\A^4\) with direction \([h_1:\cdots:h_4]\). We study how this direction can vary.
+
+\begin{theorem}\label{simultaneous}
+For \(X_{\rs}\), and for \(X_{\rt}\) with \(\ell\ge2\), every free polynomial generating system of \(B\), if one exists, contains an element of \(w\)-degree at least two.
+\end{theorem}
+
+Suppose to the contrary that \(Q_i=g_i+h_iw\), \(1\le i\le4\), are free coordinates, with \(g_i,h_i\in R\). Each \(h_i\ne0\) by \cite[Cor.~3.9]{chitayat} and \(X\not\simeq\A^3\). The slopes have no common zero on \(X\), since the whole \(w\)-line above such a zero would map to a point. For each pair \(i,j\), differentiation in a third coordinate kills both \(Q_i,Q_j\). As in Corollary~\ref{coeff}, the leading derivation for \(w\)-degree kills \(w\) and restricts to \(w^e\delta\) on \(R\) with \(e\ge0\). Thus \(h_i,h_j\) belong to the kernel of a common nonzero locally nilpotent derivation of \(R\).
+
+\subsection{The first kind}
+
+Put \(K=\C(x)\). Lemma~\ref{plane} makes each pair of slopes algebraically dependent over \(K\). If \(h_j\notin K\), it is transcendental over \(K\), and a derivation as above killing \(h_j\) kills every \(h_i\) by separability over \(K(h_j)\). Thus all \(h_i\in\C[x,v]\) for a single \(v\) from Lemma~\ref{plane}. If all \(h_i\in K\), they are in \(\C[x]\), since every \(x\)-fibre of \(X\) is nonempty and a pole at a finite value cannot pull back to a regular function there. In that case take \(v=z\). In either case write \(h_i=H_i(x,v)\). Surjectivity of \((x,v)\) gives a morphism
+\[
+ \rho\colon\A^1_v\longrightarrow\mathbb P^3,\qquad
+ v\longmapsto[H_1(0,v):H_2(0,v):H_3(0,v):H_4(0,v)] .
+\]
+
+\para{Variation of direction gives a homology class}
+Assume \(\rho\) nonconstant. Choose \(v_0\) at which \(d\rho\ne0\), away from the branch values of \(V(s)\) and from \(V(0)\). Intersect \(\rho\) transversely at \(v_0\) with a hyperplane having coefficients \(\eta_i\). Then \(H=\sum\eta_iH_i\) has a simple zero at \((0,v_0)\) as a function of \(v\) on \(x=0\). Write \(S=V_X(H(x,v))\) and \(D=S\cap\{x=0\}\), using reduced spaces for homology. The latter is a finite union of disjoint \(y\)-lines, of which \(d_1=\deg V\ge2\) lie over \(v_0\).
+
+The plane curve \(H=0\) has a small analytic open disc through \((0,v_0)\) with local parameter \(x\). Its inverse image \(N\) is open in \(S\). Shrink the disc so that its punctured inverse image \(N\setminus D\) is a product of a punctured disc with \(\C\), using the trivialization away from finitely many \(x\)-values. With rational coefficients the boundary map for the closed subset \(D\) is
+\[
+ H_3^{\BM}(S\setminus D)\ \longrightarrow\ H_2^{\BM}(D)
+ \ \longrightarrow\ H_2^{\BM}(S).
+\]
+Restriction to \(N\) projects \(H_2^{\BM}(D)\) onto the \(d_1\) line classes over \(v_0\). By naturality for open restrictions, the projected boundary factors through \(H_3^{\BM}(N\setminus D)\simeq H^1(N\setminus D)\simeq\Q\). Consequently \(\dim H_2^{\BM}(S)\ge d_1-1\).
+
+On the other hand the coordinate \(\sum\eta_i Q_i\) has the form \(g+hw\) with \(h=H(x,v)\). Fix one of its fibres \(Y\simeq\A^3\) at value \(\lambda\). Put \(C=S\cap\{g=\lambda\}\). The graph over \(h\ne0\) identifies
+\[
+ Y\setminus(C\times\A^1)\ \simeq\ X\setminus S .
+\]
+Here \(C\times\A^1\) is the zero locus of \(h\) on \(Y\). The map \(\C[X]\to\C[Y]\) is injective by the graph on \(h\ne0\), so \(h\) is nonconstant on \(Y\). Its zero set there is a nonempty pure divisor. Thus \(C\) is a pure affine curve, with no compact connected component, and \(H_0^{\BM}(C;\Q)=0\).
+
+The first-kind threefold \(X\) is smooth and contractible \cite{kr,kml}. For a closed algebraic subset \(Z\) of either oriented contractible six-manifold \(P=X\) or \(P=Y\), duality and the cohomology exact sequence give
+\[
+ H_2^{\BM}(Z;\Q)\simeq H^4(P,P\setminus Z;\Q)
+                 \simeq H^3(P\setminus Z;\Q).
+\]
+The complement isomorphism and the product shift therefore give
+\(H_2^{\BM}(S)\simeq H_2^{\BM}(C\times\A^1)\simeq H_0^{\BM}(C)=0\).
+This is the complement comparison of Cohen \cite[Lem.~2.5]{cohen} in the present first-kind family. It contradicts the positive rank above.
+
+\para{Constant direction}
+Thus \(\rho\) is constant. The vector of its four polynomial components on \(x=0\) has a fixed projective direction and no common zero, hence is a fixed nonzero vector. Make a constant invertible linear change of the \(Q_i\) so that the slopes modulo \(x\) are \(0,0,0,1\). Put \(C_0=R/(x)=\C[y,s^a,s^b]\). In \(B/(x)=C_0[w]\), the first three \(Q_i\) have images in \(C_0\), and the last has image \(w+\bar g_4\). Evaluating at \(w=-\bar g_4\) shows that the first three generate \(C_0\). Their relations form a height-one prime ideal \((P)\) in three variables. Adjoining the fourth image adds an independent variable, so all four images still have defining ideal \((P)\). Lifting to the polynomial ring \(B\) gives \((x)=(P(Q_1,Q_2,Q_3))\), whence \(x\in T=\C[Q_1,Q_2,Q_3]\).
+
+For \(c\ne0\), \((T/(x-c))[Q_4]\simeq B/(x-c)\simeq\C^{[3]}\), where \(A^{[r]}\) denotes a polynomial ring over \(A\). Cancellation for the complex affine plane \cite{fujita,ms} gives \(T/(x-c)\simeq\C^{[2]}\). Kaliman's theorem \cite{kalfib} now makes \(x\) a coordinate of \(T\). This contradicts the nonnormality of \(B/(x)\) and proves the first assertion of Theorem~\ref{simultaneous}.
+
+\subsection{The second kind}
+
+Set \(U=\C[x,z]\), \(f=x^d+z^a\), \(K=\Frac U\) and suppose \(\ell\ge2\). The equation gives an embedding \(R\subset K[t]\) by \(y=-(x+t^b)/f^\ell\). Over \(U[y]\), \(1,t,\ldots,t^{b-1}\) form a basis, since the equation is monic in \(t\). In that basis the terms \(y^jt^i\), \(0\le i<b\), have distinct \(t\)-degrees \(bj+i\) in \(K[t]\). It follows that \(R\cap K=U\) and that the degree filtration has associated graded ring
+\begin{equation}
+ R_0=U[t,y]/(f^\ell y+t^b). \label{gradedsecond}
+\end{equation}
+In particular the basis realizes actual degrees with \(\deg t=1,\deg y=b\) and \(\deg U=0\).
+
+Petitjean describes the common kernel of the nonzero locally nilpotent derivations in his second-kind family \cite[\S2]{petit}. We give a degree argument for this kernel when \(\ell\ge2\) throughout \eqref{second}. On \(\Spec R_0\), and also on its cylinder, the singular locus is exactly \(V(f,t)=V(f)_{\rm red}\). Off \(f=0\) one eliminates \(y\), while at \(f=t=0\) all derivatives vanish since \(b,\ell\ge2\). Every additive orbit in its complement sees \(f\) as a unit on \(\A^1\), hence constant. For nonzero \(c\), a map from such an orbit to \(x^d+z^a=c\) is constant because the smooth completion has genus \((a-1)(d-1)/2>0\). By density every locally nilpotent derivation on \(R_0\) or \(R_0[w]\) kills \(U\).
+
+For a nonzero locally nilpotent derivation on \(R\), its leading derivation on \(R_0\) therefore localizes to a nonzero locally nilpotent derivation of \(K[t]\). Since a locally nilpotent derivation of a polynomial line is a constant multiple of \(\partial_t\), its value on \(t\) lies in \(K^*\). Hence the leading shift is \(-1\), so the original derivation kills all of \(U\). Its kernel is exactly \(U\) by \(R\cap K=U\) and localization in \(K[t]\). This proof requires no ordering of \(a,b\). In particular each \(h_i\in U\). The map \(X\to\Spec U\) is surjective, since on \(f=0\) one can solve \(t^b=-x\). Thus there are \(u_i\in U\) with \(\sum u_i h_i=1\).
+
+Put \(N=\max_i\deg_t g_i\) in \(K[t]\), with \(\deg_t0=-\infty\). If \(N\le0\), every \(Q_i\) belongs to \(U[w]\), which has transcendence degree three. For \(N\ge1\) assign \(w\) degree \(N\) as well. The normal form above, applied at each \(w\)-power, gives \(\gr B=R_0[w]\). In \(K[t,w]\) the leading forms of the four coordinates are \(h_iw+b_it^N\), where \(b_i\) is the coefficient of \(t^N\) in \(g_i\). For each pair, the leading part of differentiation in a third coordinate is nonzero and kills both forms. It kills \(U\) by the singular-locus argument, so localizes to a nonzero \(K\)-derivation. The two differentials in the \(t,w\)-plane are dependent over \(K(t,w)\). Their determinant gives \(N(h_i b_j-h_j b_i)t^{N-1}=0\). Thus \(b_i=\gamma h_i\) for some \(\gamma\in K\).
+
+The leading coefficient of \(\sum u_i g_i\) in degree \(N\) is \(\gamma\). Replace \(w\) by the free variable \(w'=w+\sum u_i g_i\). Every constant term \(g_i-h_i\sum u_jg_j\) now has degree less than \(N\), and the slopes are still \(h_i\). Applying the same argument in \(R[w']\) decreases \(N\) until all four generators lie in the polynomial subalgebra \(U[w']\) for the final variable. This contradiction completes the proof of Theorem~\ref{simultaneous}.
+
+\section{Koras--Russell sections of a stably polynomial fourfold}\label{sec:sections}
+
+Let \(V\) be the fourfold of \cite[eq.~(1.2)]{o47}, called Family 047 in that collection. In \(\C[p,s,u,F,J]\) put
+\[
+ x=s^2+u^3+p^2F,\qquad V=\{x^2F-(1+2sx)J-p^2J^2-pu=0\}.
+\]
+Its cylinder is \(\A^5\). The functions \(x\) and \(p\) on this one fourfold give the following sections.
+
+\begin{theorem}\label{section}
+For every \(n\ge1\), the scheme \(p=x^n\) in \(V\) is isomorphic to
+\[
+ Z_n=\{v^{2n}G+b^2+u^3=v\}\ \subset\ \A^4_{v,b,u,G}.
+\]
+The nonzero fibres of \(p-x^n\) on \(V\) have Euler characteristic \(1-2n\). Consequently this function cannot be a coordinate after any stabilization.
+\end{theorem}
+\begin{proof}
+Adjoin \(v=x\) and eliminate \(p\). The section ring \(A_n\) has equations
+\begin{equation}
+ v^{2n}F=v-s^2-u^3,\qquad
+ v^2F=(1+2sv)J+v^{2n}J^2+v^nu. \label{sectioneq}
+\end{equation}
+The first relation is prime by primitivity and linearity in \(F\). The second is nonzero modulo the first, so they form a regular sequence and the quotient has pure dimension three and no embedded primes. At \(v=0\) the equations give \(s^2+u^3=J=0\), with \(F\) free, a scheme of dimension two. Thus \(v\) is a nonzerodivisor. On the chart \(p\ne0\) one has \(\C[V][1/p]=\C[p,p^{-1},x,Y,Z]\) by \cite[\S2]{o47}. In particular \(A_n[1/v]=\C[v,v^{-1},Y,Z]\) and \(A_n\) is a domain.
+
+Set \(b=s+v^{2n-1}J\) and \(L=b^2+u^3-v\). Subtracting the second equation in \eqref{sectioneq} times \(v^{2n-2}\) from the first gives
+\[
+ L=-v^{2n-2}J-v^{3n-2}u,\qquad s=b+vL+v^{3n-1}u.
+\]
+Modulo \(v^{2n}\), the first equation then reads \(L(1+2bv+v^2L)=0\), since \(3n-1\ge2n\). Its second factor is a unit in that quotient. Thus \(G=-L/v^{2n}\) is regular, and \(v,b,u,G\) satisfy the equation of \(Z_n\). Conversely put
+\[
+ e=-vG+v^{n-1}u,\qquad
+ s=b+v^{2n}e,\qquad J=v^2G-v^nu,\qquad F=G-2be-v^{2n}e^2 .
+\]
+Over \(v\ne0\) these are the inverse substitutions obtained by solving the displayed identities. They are polynomial on \(Z_n\), which is integral by primitivity. The defining equations and the two compositions therefore hold everywhere by density on both sides.
+
+Over \(p=x^n+\lambda\ne0\), the Laurent chart identifies the \(\lambda\)-fibre with a product of the \(x\)-line minus the roots of \(x^n=-\lambda\) and \(\A^2\). At \(p=0\), put \(q=s^2+u^3\). The equation \(q^2 F-(1+2sq)J=0\) leaves one free coordinate over \(\C[s,u]\), since \((1+2sq)(1-2sq)+4s^2q^2=1\). Thus \(V_{p=0}\simeq\A^3\) and \(x=q\) there. For \(\lambda\ne0\) each of the \(n\) missing \(x\)-values is nonzero and contributes a once-punctured elliptic curve times \(\A^1\), of Euler characteristic \(-1\). The total is \(1-n-n\). Products with affine spaces preserve it.
+\end{proof}
+
+In particular the section \(x=p\) gives the Russell cubic on setting \(p=-x_{\rm KR},\ G=y_{\rm KR},\ b=z_{\rm KR},\ u=t_{\rm KR}\). For this section one can write both maps with no divisions even in their construction. With \(L_0=b^2+u^3,\ d_0=u-1,\ K_0=2bd_0+(L_0+pd_0)^2\), the map from the cubic to the section fixes \(p,u\) and is
+\[
+ s=b+pL_0+p^2d_0,\qquad J=-L_0-pd_0,\qquad
+ F=(1+2pb)G-2b-K_0 .
+\]
+In the inverse take \(b=s+pJ\) and
+\[
+ G=(1-2pb)(F+2b+K_0)+4b^2(p-L_0).
+\]
+Indeed \(p^2G=p-L_0\), so the last identity recovers \(G\) from the preceding formula for \(F\). These polynomials also give inverse maps on \(p=0\). The resulting zero fibre in \(V\times\A^1\simeq\A^5\) is the Russell cylinder. Its abstract isomorphism type remains open.
+
+\para{Symbolic computations}
+The accompanying scripts check the two sample cusp projections and both defining ideals and both compositions for \(x=p\). Two further scripts record algebraic comparisons for Freudenburg's local-slice construction \cite{freud} and for the five-coordinate chart of \cite[\S2]{o47}. The group-action, rigidity and degree arguments in Sections~\ref{sec:weights}--\ref{sec:linear} are independent of these calculations.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the coordinate-obstruction problem for Koras--Russell cylinders, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}\footnotesize\raggedright
+\setlength{\itemsep}{2.2pt}\setlength{\parsep}{0pt}
+
+\bibitem{am} S.~S. Abhyankar and T.-T. Moh,
+Embeddings of the line in the plane,
+\emph{J. Reine Angew. Math.} \textbf{276} (1975), 148--166.
+\doi{10.1515/crll.1975.276.148}.
+
+\bibitem{chitayat} M. Chitayat,
+Counterexamples to Zariski cancellation in characteristic zero in every dimension at least four,
+preprint (2026). \arxiv{2611.38340}.
+
+\bibitem{cohen} A.~R. Cohen,
+Coordinates of the Koras--Russell cylinder: excluded families, Lean certificates, and a formal proof of the Abhyankar--Moh--Suzuki theorem,
+preprint, 3 December 2026. \doi{10.5281/zenodo.24790627}.
+
+\bibitem{dub} A. Dubouloz,
+The cylinder over the Koras--Russell cubic threefold has a trivial Makar-Limanov invariant,
+\emph{Transform. Groups} \textbf{14} (2009), no.~3, 531--539. \arxiv{0807.4085}.
+
+\bibitem{eko} M. El Kahoui and M. Ouali,
+The cancellation problem over Noetherian one-dimensional domains,
+\emph{Kyoto J. Math.} \textbf{54} (2014), no.~1, 157--165.
+\doi{10.1215/21562261-2400301}.
+
+\bibitem{freud} G. Freudenburg,
+Local slice constructions in \(k[X,Y,Z]\),
+\emph{Osaka J. Math.} \textbf{34} (1997), no.~4, 757--767. \doi{10.18910/4752}.
+
+\bibitem{fujita} T. Fujita,
+On Zariski problem, \emph{Proc. Japan Acad. Ser.~A Math. Sci.}
+\textbf{55} (1979), no.~3, 106--110.
+
+\bibitem{gaifullin} S. Gaifullin,
+On rigidity of trinomial hypersurfaces and factorial trinomial varieties,
+preprint (2019). \arxiv{1902.06136}.
+
+\bibitem{kalfib} S. Kaliman,
+Polynomials with general \(\C^2\)-fibers are variables,
+\emph{Pacific J. Math.} \textbf{203} (2002), no.~1, 161--190.
+\doi{10.2140/pjm.2002.203.161}.
+
+\bibitem{kalactions} S. Kaliman,
+Free \(\C_+\)-actions on \(\C^3\) are translations,
+\emph{Invent. Math.} \textbf{156} (2004), no.~1, 163--173.
+\doi{10.1007/s00222-003-0336-1}.
+
+\bibitem{linear} S. Kaliman, M. Koras, L. Makar-Limanov and P. Russell,
+\(\C^*\)-actions on \(\C^3\) are linearizable,
+\emph{Electron. Res. Announc. Amer. Math. Soc.} \textbf{3} (1997), 63--71.
+\doi{10.1090/S1079-6762-97-00025-5}.
+
+\bibitem{kml} S. Kaliman and L. Makar-Limanov,
+On the Russell--Koras contractible threefolds,
+\emph{J. Algebraic Geom.} \textbf{6} (1997), no.~2, 247--268.
+
+\bibitem{kr} M. Koras and P. Russell,
+Contractible threefolds and \(\C^*\)-actions on \(\C^3\),
+\emph{J. Algebraic Geom.} \textbf{6} (1997), no.~4, 671--695.
+\doi{10.1090/jag/1487230}.
+
+\bibitem{ml} L. Makar-Limanov,
+On the hypersurface \(x+x^2y+z^2+t^3=0\) in \(\C^4\) or a \(\C^3\)-like threefold which is not \(\C^3\),
+\emph{Israel J. Math.} \textbf{96} (1996), 419--429.
+\doi{10.1007/BF02937314}.
+
+\bibitem{masuda} K. Masuda,
+Equivariant derivations and additive group actions,
+in \emph{Affine Algebraic Geometry}, CRM Proc. Lecture Notes \textbf{54},
+Amer. Math. Soc., Providence, RI, 2011, 231--242. \doi{10.1090/crmp/054/13}.
+
+\bibitem{miyanishi} M. Miyanishi,
+Regular subrings of a polynomial ring,
+\emph{Osaka J. Math.} \textbf{17} (1980), no.~2, 329--338. \doi{10.18910/12031}.
+
+\bibitem{ms} M. Miyanishi and T. Sugie,
+Affine surfaces containing cylinderlike open sets,
+\emph{J. Math. Kyoto Univ.} \textbf{20} (1980), no.~1, 11--42.
+
+\bibitem{o47} OpenAI,
+An explicit failure of complex affine-space cancellation,
+23 September 2026.
+\href{https://github.com/openai/math/tree/main/preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026}{OpenAI mathematics preprints, Family 047}.
+
+\bibitem{o49} OpenAI,
+A stable coordinate that is not a coordinate in four variables,
+5 October 2026.
+\href{https://github.com/openai/math/tree/main/preprints/A-stable-coordinate-that-is-not-a-coordinate-in-four-variables-October-5-2026}{OpenAI mathematics preprints, Family 049}.
+
+\bibitem{petit} C. Petitjean,
+Automorphism groups of Koras--Russell threefolds of the second kind,
+\emph{Beitr. Algebra Geom.} \textbf{57} (2016), no.~3, 599--605.
+\doi{10.1007/s13366-016-0282-x}.
+
+\bibitem{petrie} T. Petrie and J.~D. Randall,
+Finite-order algebraic automorphisms of affine varieties,
+\emph{Comment. Math. Helv.} \textbf{61} (1986), 203--221. \doi{10.1007/BF02621912}.
+
+\bibitem{poloni} P.-M. Poloni,
+The cylinder over the Russell cubic threefold is flexible,
+preprint (2026). \arxiv{2609.14090}.
+
+\bibitem{rentschler} R. Rentschler,
+Op\'erations du groupe additif sur le plan affine,
+\emph{C. R. Acad. Sci. Paris S\'er. A--B} \textbf{267} (1968), A384--A387.
+
+\bibitem{suzuki} M. Suzuki,
+Propri\'et\'es topologiques des polyn\^omes de deux variables complexes, et automorphismes alg\'ebriques de l'espace \(\C^2\),
+\emph{J. Math. Soc. Japan} \textbf{26} (1974), no.~2, 241--257.
+\doi{10.2969/jmsj/02620241}.
+
+\end{thebibliography}
+\end{document}

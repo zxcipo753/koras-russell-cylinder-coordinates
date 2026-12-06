@@ -1,0 +1,29 @@
+{
+  "title": "Coordinates and stable coordinates on Koras–Russell cylinders",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-07",
+  "version": "1.0.0",
+  "description": "<p>For cylinders over complex Koras–Russell threefolds of the first and second kinds, any polynomial coordinate must have non-collinear weight support. A fixed-locus argument excludes stable coordinates whose restriction to a specified fixed component has cylinder degree at least two and which are invariant under the given cyclic subgroup. For the first kind, projection of the cuspidal divisor excludes polynomials which omit a variable after a polynomial change over the distinguished base line. On the Russell cubic, the fibres of a linear cylinder modification are rigid for every nonlinear plane coordinate. A simultaneous lower bound on the cylinder degrees of four polynomial generators holds for the first kind and for the second kind with exponent at least two on the modifying polynomial. Graph sections of a stably polynomial fourfold realize the Russell cubic and its even-exponent relatives. Three-dimensional complex Zariski cancellation remains open.</p>",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "affine algebraic geometry",
+    "Koras–Russell threefold",
+    "stable coordinate",
+    "locally nilpotent derivation",
+    "Zariski cancellation"
+  ],
+  "language": "eng"
+}

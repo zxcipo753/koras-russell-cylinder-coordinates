@@ -1,0 +1,7 @@
+Script: check_cuspidal_projection.py
+Python: 3.12.14
+SymPy: 1.14.0
+Exit code: 0
+Standard output (80 bytes):
+Quartic presentation, inverse, cusp Jacobian, finite and nonfinite fibers: PASS
+Standard error (0 bytes):

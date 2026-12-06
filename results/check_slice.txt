@@ -1,0 +1,16 @@
+Script: check_slice.py
+Python: 3.12.14
+SymPy: 1.14.0
+Exit code: 0
+Standard output (164 bytes):
+xG = F^5 + H^2
+delta(H) = F^2 G
+delta(F) = 0
+delta(G) = 0
+D(s) = 1
+first defining equation
+second defining equation
+first composition
+second composition
+Y modulo F
+Standard error (0 bytes):

@@ -1,0 +1,7 @@
+Script: check_section.py
+Python: 3.12.14
+SymPy: 1.14.0
+Exit code: 0
+Standard output (65 bytes):
+PASS: both defining ideals and both compositions; p and u fixed.
+Standard error (0 bytes):

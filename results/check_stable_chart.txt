@@ -1,0 +1,12 @@
+Script: check_stable_chart.py
+Python: 3.12.14
+SymPy: 1.14.0
+Exit code: 0
+Standard output (355 bytes):
+p: rank 4, exact determinant -2974313892067052837564808
+s: rank 4, exact determinant 2905578163835420133550229966587083392120153886720
+u: rank 4, exact determinant 5745349466479265641677217827476060315806845772604997120
+M: rank 4, exact determinant 2187037172315026492201893888
+e: rank 3, exact determinant 0
+e-line difference is 12 times the e-direction
+Standard error (0 bytes):
